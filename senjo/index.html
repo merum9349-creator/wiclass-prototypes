@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Wiclass プロトタイプ — 戦場（2026-11-07 界隈ブロック型）</title>
+<title>Wiclass プロトタイプ — ホーム（旧称：戦場。2026-11-07 界隈ブロック型）</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Noto+Serif+JP:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap');
   *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -30,6 +30,7 @@
     background:var(--bg-surface);border-bottom:1px solid var(--border);}
   /* 左上はロゴ（初回起動と同じ書体）。2026-11-07「戦場」から変更 */
   .topbar .t{font-family:'Cormorant Garamond',serif;font-size:24px;letter-spacing:.06em;line-height:1.4;}
+  .topbar .meav{flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#6b5a3e;display:flex;align-items:center;justify-content:center;font-family:'Noto Serif JP';font-size:13px;color:var(--text-primary);cursor:pointer;border:1px solid var(--border-light);}
   .topbar .bal{margin-left:auto;display:flex;align-items:center;gap:8px;padding:5px 14px 5px 10px;border-radius:22px;
     background:linear-gradient(135deg,#c4a35a2e,#b873332e);border:1px solid var(--accent-gold);box-shadow:0 0 16px #c4a35a33;}
   .topbar .bal .hh{font-size:20px;color:var(--accent-gold);line-height:1;}
@@ -218,13 +219,15 @@
 </head>
 <body>
 
-<div class="caption">Wiclass プロトタイプ — <b>戦場</b>（2026-11-07 界隈ブロック型）。1ブロック＝①その界隈の組織（左から影響力順）②その界隈のクリップ（パネル状のまま右へ続くカルーセル） ③その界隈の求人。自分が所属する組織の界隈が上に、関係のない界隈はその下にどんどん続く。求人は押すと詳細が開く。フッター：左にホーム・検索（押すと入力欄が出て、結果は今の界隈の下に新しいブロックで出る）／中央に所属組織（左寄せ）／右DM。一番上の届いたオファーは横にめくるカルーセル。</div>
+<div class="caption">Wiclass プロトタイプ — <b>ホーム</b>（旧称：戦場。2026-11-07 界隈ブロック型）。左上は Wiclass と自分のアイコン（押すと自分のプロフィール）。1ブロック＝①その界隈の組織（左から影響力順）②その界隈のクリップ（パネル状のまま右へ続くカルーセル） ③その界隈の求人。自分が所属する組織の界隈が上に、関係のない界隈はその下にどんどん続く。求人は押すと詳細が開く。フッター：左にホーム・検索（押すと入力欄が出て、結果は今の界隈の下に新しいブロックで出る）／中央に所属組織（左寄せ）／右DM。一番上の届いたオファーは横にめくるカルーセル。</div>
 
 <div class="phone" id="phone">
   <div class="notch"></div>
 
   <div class="topbar">
     <div class="t">Wiclass</div>
+    <!-- 自分のアイコン（個人＝丸）。Wiclassの右。押すと自分のプロフィールへ（2026-12-01 Tatsuya） -->
+    <span class="meav" onclick="goApp('prof','自分のプロフィールへ')" title="あなたのプロフィール">佐</span>
     <!-- いいねは組織の持ち物。個人が持つのは「今日押せる回数」だけ（毎日3回＋課金で追加）。残高はない（2026-11-07） -->
     <div class="bal" id="balBox"><span class="hh">♥</span><span class="num" id="bal">3</span><span class="lab">今日<br>あと</span></div>
   </div>
@@ -272,10 +275,11 @@
     <div class="fb" id="searchBtn" onclick="toggleSearch()">
       <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>検索</div>
     <div class="myorgs">
-      <div class="mo" style="background:#3d4f6a" onclick="toast('夜行ゲームスの中へ（モックでは省略）')">夜<span class="nd"></span></div>
+      <!-- 所属組織を押すと「組織の中（盤面）」へ（2026-12-01 Tatsuya：戦場と盤面をつなげる） -->
+      <div class="mo" style="background:#3d4f6a" onclick="goApp('ban',()=>location.href='../組織の中/20261115-組織の中-盤面.html')">夜<span class="nd"></span></div>
       <div class="mo" style="background:#2c3e50" onclick="toast('週刊ざつだんの中へ（モックでは省略）')">雑</div>
     </div>
-    <div class="fb" onclick="toast('DMへ（モックでは省略）')">
+    <div class="fb" onclick="goApp('dm','DMへ（UI検討/DM/20261201-DM.html）')">
       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>DM<span class="dot">2</span></div>
   </nav>
 
@@ -304,11 +308,11 @@
        {who:'青木',org:'あおぞらノベル',col:'#4a6741',tx:'背景を1枚描くのに3日。早く描ける人のやり方を知りたい。',likes:12,rep:8,text:true},
        {who:'Rin',org:'ピクセル工房',col:'#4a4455',tx:'新作のタイトル画面。',media:{h:150,bg:'linear-gradient(135deg,#4a4455,#121018)'},likes:61,rep:5}],
      jobs:[
-       {role:'BGMを作れる人',org:'夜行ゲームス',c:'夜',col:'#3d4f6a',d:'ゲーム用のBGMを作れる方を探しています。ループ曲を作った経験がある方を歓迎します。週1回、Discordで定例があります。',sk:['DAW','ループ制作','効果音']},
-       {role:'ドット絵のアニメーター',org:'ピクセル工房',c:'ピ',col:'#4a4455',d:'キャラクターの歩き・攻撃モーションをドット絵で描ける方を探しています。',sk:['Aseprite','ドット絵']},
-       {role:'シナリオを書ける人',org:'三日月インタラクティブ',c:'三',col:'#2c3e50',d:'30分で遊び終わる短編ホラーのシナリオを書ける方を探しています。',sk:['シナリオ','ホラー']},
-       {role:'Steamのストアページを作る人',org:'深夜バグ部',c:'深',col:'#5a4a40',d:'ストアページの文章とスクリーンショットを整えてくれる方を探しています。',sk:['文章','画像編集']},
-       {role:'背景を描ける人',org:'あおぞらノベル',c:'青',col:'#4a6741',d:'ノベルゲームの背景（教室・街並み）を描ける方を探しています。',sk:['背景','厚塗り']}]},
+       {role:'BGMを作れる人',org:'夜行ゲームス',c:'夜',col:'#3d4f6a',d:'ゲーム用のBGMを作れる方を探しています。ループ曲を作った経験がある方を歓迎します。週1回、Discordで定例があります。'},
+       {role:'ドット絵のアニメーター',org:'ピクセル工房',c:'ピ',col:'#4a4455',d:'キャラクターの歩き・攻撃モーションをドット絵で描ける方を探しています。'},
+       {role:'シナリオを書ける人',org:'三日月インタラクティブ',c:'三',col:'#2c3e50',d:'30分で遊び終わる短編ホラーのシナリオを書ける方を探しています。'},
+       {role:'Steamのストアページを作る人',org:'深夜バグ部',c:'深',col:'#5a4a40',d:'ストアページの文章とスクリーンショットを整えてくれる方を探しています。'},
+       {role:'背景を描ける人',org:'あおぞらノベル',c:'青',col:'#4a6741',d:'ノベルゲームの背景（教室・街並み）を描ける方を探しています。'}]},
     {name:'ポッドキャスト', why:'週刊ざつだんの界隈',
      orgs:[
        {nm:'通勤ラジオ',c:'通',col:'#2c3e50',mis:'朝7時に15分、毎日ニュースを話す番組。',cap:410},
@@ -322,8 +326,8 @@
        {who:'加藤',org:'週刊ざつだん',col:'#8b3a3a',tx:'お便りが今月だけで30通。全部読みたい。',likes:22,rep:3,text:true},
        {who:'本間',org:'深夜の本棚',col:'#5a4a40',tx:'今週の1冊。',media:{h:130,bg:'linear-gradient(160deg,#5a4a40,#16130f)'},likes:9,rep:2}],
      jobs:[
-       {role:'切り抜き動画を作る人',org:'週刊ざつだん',c:'雑',col:'#2c3e50',d:'毎週の配信から、1分前後の切り抜きを2〜3本作ってほしいです。',sk:['Premiere Pro','テロップ']},
-       {role:'番組のサムネイルを作る人',org:'通勤ラジオ',c:'通',col:'#2c3e50',d:'毎日の配信のサムネイルを、決まった型で作ってほしいです。',sk:['Figma','Canva']}]}
+       {role:'切り抜き動画を作る人',org:'週刊ざつだん',c:'雑',col:'#2c3e50',d:'毎週の配信から、1分前後の切り抜きを2〜3本作ってほしいです。'},
+       {role:'番組のサムネイルを作る人',org:'通勤ラジオ',c:'通',col:'#2c3e50',d:'毎日の配信のサムネイルを、決まった型で作ってほしいです。'}]}
 ,
     // ここから下は自分に関係のない界隈（下にどんどん続く）
     {name:'飲食・地域', why:'',
@@ -336,7 +340,7 @@
        {who:'松井',org:'まちのパン部',col:'#6b5a3e',tx:'冬はカレーパンを出したい。揚げる場所をどうするか。',likes:40,rep:11,text:true},
        {who:'佐々木 美穂',org:'軒先カフェ計画',col:'#4a6741',tx:'12月にもう1店舗借りられることになりました。',likes:58,rep:3,text:true}],
      jobs:[
-       {role:'週末に店を任せられる人',org:'軒先カフェ計画',c:'軒',col:'#8b3a3a',d:'飲食店で働いた経験があり、週末に店を任せられる方を探しています。',sk:['店舗運営','接客']}]}  ];
+       {role:'週末に店を任せられる人',org:'軒先カフェ計画',c:'軒',col:'#8b3a3a',d:'飲食店で働いた経験があり、週末に店を任せられる方を探しています。'}]}  ];
 
   const $=s=>document.querySelector(s);
   function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2200);}
@@ -346,7 +350,7 @@
 
   // ===== 界隈ブロックの描画 =====
   function orgCard(o){
-    return '<div class="oc'+(o.mine?' mine':'')+'" onclick="toast(\''+o.nm+'のページへ（モックでは省略）\')"><div class="band" style="background:'+o.col+'"></div><div class="in">'
+    return '<div class="oc'+(o.mine?' mine':'')+'" onclick="'+(o.nm==='夜行ゲームス'?'goApp(\'orgpage\',\'夜行ゲームスのページへ\')':'toast(\''+o.nm+'のページへ（モックでは省略）\')')+'"><div class="band" style="background:'+o.col+'"></div><div class="in">'
       +'<div class="top"><div class="crest" style="background:'+o.col+'">'+o.c+'</div><div class="nm">'+o.nm+'</div></div>'
       +'<div class="mis">'+o.mis+'</div>'
       +'<div class="cap">♥ '+o.cap+'<small>受け取った資本</small></div>'
@@ -367,7 +371,7 @@
     return '<div class="job" onclick="this.classList.toggle(\'open\')"><div class="jrow"><div class="crest" style="background:'+j.col+'">'+j.c+'</div>'
       +'<div class="jb"><div class="role">'+j.role+'</div><div class="org">'+j.org+'</div></div>'
       +'<button class="join" onclick="join(event,this)">参加リクエスト</button><span class="chev">▼</span></div>'
-      +'<div class="jd"><div class="jd-in">'+(j.d||'')+(j.sk?'<div class="jsk">'+j.sk.map(x=>'<span>'+x+'</span>').join('')+'</div>':'')+'</div></div></div>';
+      +'<div class="jd"><div class="jd-in">'+(j.d||'')+'</div></div></div>'; // スキルの札は出さない（役割と紛らわしい。2026-11-29 Tatsuya）
   }
   // 界隈ブロック1つ分のHTML（通常の界隈と検索結果で共通）
   function zoneHTML(z){
@@ -430,6 +434,15 @@
   // 「続きを見る」：その場では開かず、クリップ単体の画面へ移る（画面は未作成）
   function more(e,el){e.stopPropagation();toast('クリップの画面へ（未作成）');}
   requestAnimationFrame(markLong);
+  // 盤面の「検索」から来たときは、検索を開いた状態で始める（2026-12-01）
+  if(location.hash==='#search')setTimeout(()=>toggleSearch(true),200);
+  // アプリの中で、盤面の「検索」から来たとき
+  window.addEventListener('message',e=>{if(e.data==='search')toggleSearch(true);if(e.data==='home')toggleSearch(false);});
+
+  // ===== Wiclassアプリ（1ファイル版 prototypes/Wiclass.html）の中で開いたとき（2026-12-01）=====
+  // 画面の行き来はアプリに頼む。このファイルを単体で開いたときは今まで通り（fallbackの動き）
+  const IN_APP=window.name==='wiclass';
+  function goApp(to,fallback){if(IN_APP){parent.postMessage({wc:'go',to:to},'*');return;}if(typeof fallback==='function')fallback();else if(fallback)toast(fallback);}
 </script>
 </body>
 </html>
