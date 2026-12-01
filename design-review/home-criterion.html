@@ -9,7 +9,6 @@
 <style>
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-/* 温墨ベース：案ごとに :root を上書きする */
 :root{
   --bg:#1a1510;--surf:#201a13;--card:#2a2318;--raise:#332a1e;
   --text1:#e8e0d0;--text2:#9a8e78;--text3:#5e5648;
@@ -40,7 +39,7 @@ body{font-family:'Noto Serif JP',serif;background:var(--bg);color:var(--text1);
 .topbar .bal .lab{font-family:'Noto Serif JP',serif;font-size:10px;color:var(--text2);line-height:1.2;order:-1;margin-right:3px;text-align:right;}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 .topbar .bal.bump .num{animation:bump .35s ease-out;}
-.body{flex:1;overflow-y:auto;scrollbar-width:none;}
+.body{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;}
 .body::-webkit-scrollbar{display:none;}
 .shead{display:flex;align-items:baseline;gap:8px;
   padding:var(--shead-v,18px) var(--px,18px) 10px;
@@ -213,11 +212,11 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
 }
 
 :root{
-  --bg:#f0ece0;--surf:#e8e4d6;--card:#ddd9cc;--raise:#d2cfc0;
+  --bg:#ede9db;--surf:#e5e1d2;--card:#d9d5c5;--raise:#cfc9b8;
   --text1:#1a1a14;--text2:#6a6458;--text3:#9a9080;
   --gold:#c4a35a;--gold2:#c4a35a1a;
   --wine:#6a1a1a;--grn:#3a5030;
-  --bd:#c8c4b4;--bdhi:#b8b4a4;
+  --bd:#c4bfae;--bdhi:#b0ab9a;
   --radius:1px;
   --px:20px;--shead-v:18px;--sec-gap:20px;
   --zone-pt:28px;--zone-pb:30px;--z-head-mb:14px;--z-sec-pt:16px;
@@ -227,21 +226,83 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
   --tile-pt-text:12px;--who-pt:9px;--job-h:60px;
   --offer-pad:16px;--tile-pav:17px;
 }
-.phone{box-shadow:0 4px 24px rgba(0,0,0,.14);border-color:var(--bdhi);}
+/* body: 和紙のようなグラデーション背景 */
+body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
+/* phone: 本の重さ */
+.phone{
+  box-shadow:
+    0 1px 2px rgba(26,26,20,.06),
+    0 4px 12px rgba(26,26,20,.12),
+    0 16px 40px rgba(26,26,20,.14),
+    0 32px 64px rgba(26,26,20,.08);
+  border-color:var(--bdhi);
+}
+/* topbar: 温かみのあるグラデーション + 下線シャドウ */
+.topbar{
+  background:linear-gradient(170deg,#e8e4d4 0%,#dedad0 100%);
+  box-shadow:0 2px 8px rgba(26,26,20,.1),0 1px 0 var(--bd);
+  border-bottom:none;
+}
+.topbar .t{letter-spacing:.03em;}
+/* body上部フェード */
+.body::before{
+  content:'';position:sticky;top:0;left:0;right:0;height:16px;
+  background:linear-gradient(to bottom,var(--bg),transparent);
+  pointer-events:none;z-index:5;display:block;
+}
+/* ゾーン間: 細い罫線 */
 .zone{border-top:1px solid var(--bdhi);}
+/* z-name: 大きく重いCormorant */
 .z-head .z-name{font-size:26px;font-weight:600;letter-spacing:.01em;}
+/* z-sec: 活字風 */
 .z-sec{text-transform:uppercase;letter-spacing:.12em;font-size:9px;}
+/* オファーカード: 深いクリーム + シャドウ */
+.offer{
+  background:linear-gradient(160deg,#ddd9c8,#d2ceba);
+  box-shadow:0 2px 8px rgba(26,26,20,.1),0 4px 16px rgba(26,26,20,.07);
+  border-left-width:3px;border-left-color:#8b2020;
+  border-color:var(--bd);
+}
+/* クリップタイル: 紙の質感 */
+.tile{
+  background:linear-gradient(165deg,#dedad0,#d4d0c0);
+  box-shadow:0 1px 3px rgba(26,26,20,.08),0 3px 8px rgba(26,26,20,.07),0 6px 16px rgba(26,26,20,.04);
+  border-color:var(--bdhi);
+}
+/* 組織カード: Criterionスパイン感 */
+.oc{
+  background:linear-gradient(165deg,#dedad0,#d2cec0);
+  box-shadow:0 2px 6px rgba(26,26,20,.1),0 4px 12px rgba(26,26,20,.06);
+}
 .oc .band{height:5px;}
-.offer{border-left-width:3px;border-left-color:#8b2020;}
+/* 求人カード */
+.job{
+  background:linear-gradient(165deg,#e0dccb,#d8d4c2);
+  box-shadow:0 1px 3px rgba(26,26,20,.07);
+}
+/* likeボタン: ライトモード */
 .like.done{color:#1a1a14;}
 .tile .play{border-color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);}
+/* メディア: 少しウォームフィルター */
+.tile .media{filter:sepia(18%) contrast(1.04) brightness(1.02);}
+/* タグ調整 */
 .oc .tag.me{color:#3a5030;border-color:#3a5030;}
 .foot .dot{background:#6a1a1a;}
+/* フッター: クリーム系グラデーション */
+.foot{
+  background:linear-gradient(0deg,#e8e4d4 0%,#dedad0 100%);
+  box-shadow:0 -2px 8px rgba(26,26,20,.08),0 -1px 0 var(--bd);
+  border-top:none;
+}
+/* オファーpav */
+.offer .pav{border-color:#ddd9c8;}
+.tile .pav{border-color:#d4d0c0;}
+
 </style>
 </head>
 <body>
 
-<div class="caption"><b>Criterion Collection 案</b> — クリーム・エディトリアル。印刷物の文法。太いセリフ体と細い罫線。</div>
+<div class="caption"><b>Criterion Collection 案 v2</b> — クリーム・和紙質感。タイルに積層シャドウ。バンドはグラデーション。</div>
 <div class="phone" id="phone">
   <div class="notch"></div>
   <div class="topbar">
@@ -253,14 +314,14 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
     <div class="shead">あなたに届いているオファー <span class="n">3</span></div>
     <div class="offers">
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#2c3e5022;border:1.5px solid #2c3e5066;">通</div><span class="pav" style="background:#6b5a3e">佐</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#2c3e5022;border:1.5px solid #2c3e5066;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">通</div><span class="pav" style="background:#6b5a3e">佐</span></div>
           <div class="o-line"><b>通勤ラジオ</b>の小川が、あなたを気になっています</div><span class="o-when">2時間前</span></div>
         <div class="o-msg">効果音のジングルを作れる人を探しています。まずは話だけでもどうですか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥5</b> のプレゼント</div></div>
         <div class="o-btns"><button class="go" onclick="takeAndReply(this,5)">♥5 を受け取って話を聞く</button><button class="later" onclick="toast('あとで')">あとで</button></div>
       </div>
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#4a445522;border:1.5px solid #4a445566;">ピ</div><span class="pav" style="background:#8b3a3a">R</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#4a445522;border:1.5px solid #4a445566;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">ピ</div><span class="pav" style="background:#8b3a3a">R</span></div>
           <div class="o-line"><b>ピクセル工房</b>のRinが、あなたを気になっています</div><span class="o-when">昨日</span></div>
         <div class="o-msg">ドット絵の効果音、一緒にやりませんか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥2</b> のプレゼント</div></div>
@@ -367,13 +428,13 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
 
   // Criterion: 組織の色を出す。Criterionのスパイン色の感覚で
   function crestStyleFn(col,cls){
-    return 'style="background:'+col+'22;border:1.5px solid '+col+'66;"';
+    return 'style="background:'+col+'22;border:1.5px solid '+col+'66;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);"';
   }
   function orgCard(o){
     return '<div class="oc'+(o.mine?' mine':'')+'" onclick="toast(\''+o.nm+'\')">'
-      +'<div class="band" style="background:'+o.col+'"></div>'
+      +'<div class="band" style="background:linear-gradient(90deg,'+o.col+','+o.col+'cc)"></div>'
       +'<div class="in"><div class="top">'
-      +'<div class="crest" style="background:'+o.col+'22;border:1.5px solid '+o.col+'66;width:var(--oc-cr,26px);height:var(--oc-cr,26px);flex:0 0 var(--oc-cr,26px);font-size:11px;color:var(--text1)">'+o.c+'</div>'
+      +'<div class="crest" style="background:'+o.col+'22;border:1.5px solid '+o.col+'66;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);width:var(--oc-cr,26px);height:var(--oc-cr,26px);flex:0 0 var(--oc-cr,26px);font-size:11px;color:var(--text1)">'+o.c+'</div>'
       +'<div class="nm">'+o.nm+'</div></div>'
       +'<div class="mis">'+o.mis+'</div>'
       +'<div class="cap">♥ '+o.cap+'<small> 資本</small></div>'
