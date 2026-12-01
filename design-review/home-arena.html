@@ -9,7 +9,6 @@
 <style>
 
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-/* 温墨ベース：案ごとに :root を上書きする */
 :root{
   --bg:#1a1510;--surf:#201a13;--card:#2a2318;--raise:#332a1e;
   --text1:#e8e0d0;--text2:#9a8e78;--text3:#5e5648;
@@ -40,7 +39,7 @@ body{font-family:'Noto Serif JP',serif;background:var(--bg);color:var(--text1);
 .topbar .bal .lab{font-family:'Noto Serif JP',serif;font-size:10px;color:var(--text2);line-height:1.2;order:-1;margin-right:3px;text-align:right;}
 @keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
 .topbar .bal.bump .num{animation:bump .35s ease-out;}
-.body{flex:1;overflow-y:auto;scrollbar-width:none;}
+.body{flex:1;overflow-y:auto;scrollbar-width:none;position:relative;}
 .body::-webkit-scrollbar{display:none;}
 .shead{display:flex;align-items:baseline;gap:8px;
   padding:var(--shead-v,18px) var(--px,18px) 10px;
@@ -213,12 +212,12 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
 }
 
 :root{
-  --bg:#f4f4f2;--surf:#eeeeec;--card:#e8e8e5;--raise:#e0e0dc;
+  --bg:#f2f2f0;--surf:#ecece9;--card:#e6e6e3;--raise:#deded9;
   --text1:#111110;--text2:#5a5a56;--text3:#9a9a96;
-  --gold:#c4a35a;--gold2:#c4a35a1a;
+  --gold:#c4a35a;--gold2:#c4a35a18;
   --wine:#3c2020;--grn:#384a30;
-  --bd:#d0d0cb;--bdhi:#bebeba;
-  --radius:2px;
+  --bd:#ccccc7;--bdhi:#b8b8b4;
+  --radius:3px;
   --px:20px;--shead-v:18px;--sec-gap:20px;
   --zone-pt:24px;--zone-pb:28px;--z-head-mb:12px;--z-sec-pt:14px;
   --orgs-pt:10px;--og:10px;--oc-w:150px;
@@ -227,19 +226,71 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
   --tile-pt-text:11px;--who-pt:8px;--job-h:56px;
   --offer-pad:15px;--tile-pav:16px;
 }
-.phone{box-shadow:0 4px 24px rgba(0,0,0,.1);border-color:var(--bd);}
+/* phone: 白っぽいカードが浮いている感 */
+.phone{
+  box-shadow:0 2px 4px rgba(0,0,0,.04),0 8px 32px rgba(0,0,0,.12),0 24px 64px rgba(0,0,0,.08);
+  border-color:var(--bd);
+}
+/* topbar: すりガラス */
+.topbar{
+  background:rgba(236,236,233,.88);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 var(--bd);
+  border-bottom:none;
+}
+/* body上部にフェードイン（スクロール開始の感触） */
+.body::before{
+  content:'';position:sticky;top:0;left:0;right:0;height:20px;
+  background:linear-gradient(to bottom,var(--bg),transparent);
+  pointer-events:none;z-index:5;display:block;
+}
+/* ゾーン間: 細い線 */
 .zone{border-top:1px solid var(--bd);}
-.shead .n{background:#8b2020;}
-.offer{border-left-width:2px;}
-.topbar .bal{box-shadow:none;}
+/* オファーカード: 浮き上がり感 */
+.offer{
+  background:linear-gradient(160deg,#eaeae7,#e2e2df);
+  box-shadow:0 2px 8px rgba(0,0,0,.07),0 1px 2px rgba(0,0,0,.04);
+  border-left-width:2px;border-left-color:#6a3030;
+  border-color:var(--bdhi);
+}
+/* クリップタイル */
+.tile{
+  background:linear-gradient(165deg,#eaeae7,#e2e2df);
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+  border-color:var(--bdhi);
+}
+/* 組織カード */
+.oc{
+  background:linear-gradient(165deg,#eaeae7,#e1e1de);
+  box-shadow:0 1px 3px rgba(0,0,0,.06),0 2px 6px rgba(0,0,0,.04);
+}
+/* 求人カード */
+.job{
+  background:linear-gradient(165deg,#ecece9,#e4e4e1);
+  box-shadow:0 1px 2px rgba(0,0,0,.04);
+}
+/* いいねボタン: ライトモード調整 */
 .like.done{color:#1a1a18;}
-.oc .tag.me{color:#3a5a30;border-color:#4a7040;}
+.shead .n{background:#8b2020;}
 .foot .dot{background:#8b2020;}
+.oc .tag.me{color:#3a5a30;border-color:#4a7040;}
+/* フッター: すりガラス */
+.foot{
+  background:rgba(236,236,233,.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-top-color:var(--bd);
+}
+/* メディアサムネイルをグレースケール傾向に */
+.tile .media{filter:grayscale(50%) brightness(1.08) contrast(1.02);}
+/* オファー送り手のpavボーダー */
+.offer .pav{border-color:#eaeae7;}
+.tile .pav{border-color:#e2e2df;}
+
 </style>
 </head>
 <body>
 
-<div class="caption"><b>Are.na 案</b> — ライトグレー・ミニマル。色をノイズとして扱う。クレストは全部グレー、バンドだけジャンル色。</div>
+<div class="caption"><b>Are.na 案 v2</b> — ライトグレー。ガラス質のトップバー。カードに柔らかいシャドウ。メディアは脱色気味。</div>
 <div class="phone" id="phone">
   <div class="notch"></div>
   <div class="topbar">
@@ -251,14 +302,14 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
     <div class="shead">あなたに届いているオファー <span class="n">3</span></div>
     <div class="offers">
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#d0d0cc;border:none;">通</div><span class="pav" style="background:#6b5a3e">佐</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#d6d6d2;border:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">通</div><span class="pav" style="background:#6b5a3e">佐</span></div>
           <div class="o-line"><b>通勤ラジオ</b>の小川が、あなたを気になっています</div><span class="o-when">2時間前</span></div>
         <div class="o-msg">効果音のジングルを作れる人を探しています。まずは話だけでもどうですか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥5</b> のプレゼント</div></div>
         <div class="o-btns"><button class="go" onclick="takeAndReply(this,5)">♥5 を受け取って話を聞く</button><button class="later" onclick="toast('あとで')">あとで</button></div>
       </div>
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#d0d0cc;border:none;">ピ</div><span class="pav" style="background:#8b3a3a">R</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#d6d6d2;border:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">ピ</div><span class="pav" style="background:#8b3a3a">R</span></div>
           <div class="o-line"><b>ピクセル工房</b>のRinが、あなたを気になっています</div><span class="o-when">昨日</span></div>
         <div class="o-msg">ドット絵の効果音、一緒にやりませんか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥2</b> のプレゼント</div></div>
@@ -365,13 +416,13 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
 
   // Are.na: 全クレスト中性グレー。バンドだけジャンル色
   function crestStyleFn(col,cls){
-    return 'style="background:#d8d8d4;border:none;"';
+    return 'style="background:#d6d6d2;border:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);"';
   }
   function orgCard(o){
     return '<div class="oc'+(o.mine?' mine':'')+'" onclick="toast(\''+o.nm+'\')">'
       +'<div class="band" style="background:'+o.col+'"></div>'
       +'<div class="in"><div class="top">'
-      +'<div class="crest" style="background:#d0d0cc;border:none;width:var(--oc-cr,26px);height:var(--oc-cr,26px);flex:0 0 var(--oc-cr,26px);font-size:11px;color:#111110">'+o.c+'</div>'
+      +'<div class="crest" style="background:#d6d6d2;border:none;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);width:var(--oc-cr,26px);height:var(--oc-cr,26px);flex:0 0 var(--oc-cr,26px);font-size:11px;color:#111110">'+o.c+'</div>'
       +'<div class="nm">'+o.nm+'</div></div>'
       +'<div class="mis">'+o.mis+'</div>'
       +'<div class="cap" style="color:#9a7a30">♥ '+o.cap+'<small> 資本</small></div>'
