@@ -13,7 +13,8 @@
   --bg:#1a1510;--surf:#201a13;--card:#2a2318;--raise:#332a1e;
   --text1:#e8e0d0;--text2:#9a8e78;--text3:#5e5648;
   --gold:#c4a35a;--gold2:#c4a35a22;
-  --wine:#7a3028;--grn:#607856;
+  /* wine/grn を青系に。いいね色(gold)だけ DESIGN.md ルールで保持 */
+  --wine:#1e3a60;--grn:#2a5a7a;
   --bd:#38301e;--bdhi:#48402a;
   --radius:4px;
 }
@@ -111,7 +112,7 @@ body{font-family:'Noto Serif JP',serif;background:var(--bg);color:var(--text1);
 .oc .cap small{font-family:'Noto Serif JP',serif;font-size:9px;color:var(--text3);margin-left:3px;}
 .oc .tag{display:inline-block;margin-top:5px;font-family:'IBM Plex Mono',monospace;
   font-size:9px;padding:0 6px;border-radius:2px;line-height:1.7;}
-.oc .tag.me{color:#9ab890;border:1px solid var(--grn);}
+.oc .tag.me{color:#7ab8d0;border:1px solid var(--grn);}
 .oc .tag.up{color:var(--text2);border:1px solid var(--bdhi);}
 .clips{display:flex;gap:var(--cl-gap,8px);padding:var(--cl-pt,6px) var(--px,18px) 2px;
   align-items:flex-start;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;}
@@ -164,9 +165,9 @@ body{font-family:'Noto Serif JP',serif;background:var(--bg);color:var(--text1);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .job .org{font-family:'Noto Serif JP',serif;font-size:10px;color:var(--text2);
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.job .join{flex:0 0 auto;font-family:'Noto Serif JP',serif;font-size:11px;color:#9ab890;
+.job .join{flex:0 0 auto;font-family:'Noto Serif JP',serif;font-size:11px;color:#7ab8d0;
   background:transparent;border:1px solid var(--grn);border-radius:3px;padding:5px 9px;cursor:pointer;}
-.job .join.done{background:#60785622;cursor:default;}
+.job .join.done{background:#2a5a7a22;cursor:default;}
 .sbar{position:absolute;left:0;right:0;bottom:68px;z-index:19;display:flex;align-items:center;gap:8px;
   padding:10px 12px;background:var(--surf);border-top:1px solid var(--bdhi);
   transform:translateY(100%);opacity:0;pointer-events:none;transition:transform .3s ease-out,opacity .3s ease-out;}
@@ -215,7 +216,7 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
   --bg:#ede9db;--surf:#e5e1d2;--card:#d9d5c5;--raise:#cfc9b8;
   --text1:#1a1a14;--text2:#6a6458;--text3:#9a9080;
   --gold:#c4a35a;--gold2:#c4a35a1a;
-  --wine:#6a1a1a;--grn:#3a5030;
+  --wine:#1a3060;--grn:#1e4a68;
   --bd:#c4bfae;--bdhi:#b0ab9a;
   --radius:1px;
   --px:20px;--shead-v:18px;--sec-gap:20px;
@@ -226,83 +227,31 @@ body{word-break:auto-phrase;line-break:strict;overflow-wrap:anywhere;}
   --tile-pt-text:12px;--who-pt:9px;--job-h:60px;
   --offer-pad:16px;--tile-pav:17px;
 }
-/* body: 和紙のようなグラデーション背景 */
 body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
-/* phone: 本の重さ */
-.phone{
-  box-shadow:
-    0 1px 2px rgba(26,26,20,.06),
-    0 4px 12px rgba(26,26,20,.12),
-    0 16px 40px rgba(26,26,20,.14),
-    0 32px 64px rgba(26,26,20,.08);
-  border-color:var(--bdhi);
-}
-/* topbar: 温かみのあるグラデーション + 下線シャドウ */
-.topbar{
-  background:linear-gradient(170deg,#e8e4d4 0%,#dedad0 100%);
-  box-shadow:0 2px 8px rgba(26,26,20,.1),0 1px 0 var(--bd);
-  border-bottom:none;
-}
-.topbar .t{letter-spacing:.03em;}
-/* body上部フェード */
-.body::before{
-  content:'';position:sticky;top:0;left:0;right:0;height:16px;
-  background:linear-gradient(to bottom,var(--bg),transparent);
-  pointer-events:none;z-index:5;display:block;
-}
-/* ゾーン間: 細い罫線 */
+.phone{box-shadow:0 1px 2px rgba(26,26,20,.06),0 4px 12px rgba(26,26,20,.12),0 16px 40px rgba(26,26,20,.14),0 32px 64px rgba(26,26,20,.08);border-color:var(--bdhi);}
+.topbar{background:linear-gradient(170deg,#e8e4d4 0%,#dedad0 100%);box-shadow:0 2px 8px rgba(26,26,20,.1),0 1px 0 var(--bd);border-bottom:none;}
+.body::before{content:'';position:sticky;top:0;left:0;right:0;height:16px;background:linear-gradient(to bottom,var(--bg),transparent);pointer-events:none;z-index:5;display:block;}
 .zone{border-top:1px solid var(--bdhi);}
-/* z-name: 大きく重いCormorant */
 .z-head .z-name{font-size:26px;font-weight:600;letter-spacing:.01em;}
-/* z-sec: 活字風 */
 .z-sec{text-transform:uppercase;letter-spacing:.12em;font-size:9px;}
-/* オファーカード: 深いクリーム + シャドウ */
-.offer{
-  background:linear-gradient(160deg,#ddd9c8,#d2ceba);
-  box-shadow:0 2px 8px rgba(26,26,20,.1),0 4px 16px rgba(26,26,20,.07);
-  border-left-width:3px;border-left-color:#8b2020;
-  border-color:var(--bd);
-}
-/* クリップタイル: 紙の質感 */
-.tile{
-  background:linear-gradient(165deg,#dedad0,#d4d0c0);
-  box-shadow:0 1px 3px rgba(26,26,20,.08),0 3px 8px rgba(26,26,20,.07),0 6px 16px rgba(26,26,20,.04);
-  border-color:var(--bdhi);
-}
-/* 組織カード: Criterionスパイン感 */
-.oc{
-  background:linear-gradient(165deg,#dedad0,#d2cec0);
-  box-shadow:0 2px 6px rgba(26,26,20,.1),0 4px 12px rgba(26,26,20,.06);
-}
+.offer{background:linear-gradient(160deg,#ddd9c8,#d2ceba);box-shadow:0 2px 8px rgba(26,26,20,.1),0 4px 16px rgba(26,26,20,.07);border-left-width:3px;border-left-color:#2040a0;border-color:var(--bd);}
+.tile{background:linear-gradient(165deg,#dedad0,#d4d0c0);box-shadow:0 1px 3px rgba(26,26,20,.08),0 3px 8px rgba(26,26,20,.07),0 6px 16px rgba(26,26,20,.04);border-color:var(--bdhi);}
+.oc{background:linear-gradient(165deg,#dedad0,#d2cec0);box-shadow:0 2px 6px rgba(26,26,20,.1),0 4px 12px rgba(26,26,20,.06);}
 .oc .band{height:5px;}
-/* 求人カード */
-.job{
-  background:linear-gradient(165deg,#e0dccb,#d8d4c2);
-  box-shadow:0 1px 3px rgba(26,26,20,.07);
-}
-/* likeボタン: ライトモード */
+.job{background:linear-gradient(165deg,#e0dccb,#d8d4c2);box-shadow:0 1px 3px rgba(26,26,20,.07);}
 .like.done{color:#1a1a14;}
 .tile .play{border-color:rgba(255,255,255,.75);background:rgba(0,0,0,.45);}
-/* メディア: 少しウォームフィルター */
 .tile .media{filter:sepia(18%) contrast(1.04) brightness(1.02);}
-/* タグ調整 */
-.oc .tag.me{color:#3a5030;border-color:#3a5030;}
-.foot .dot{background:#6a1a1a;}
-/* フッター: クリーム系グラデーション */
-.foot{
-  background:linear-gradient(0deg,#e8e4d4 0%,#dedad0 100%);
-  box-shadow:0 -2px 8px rgba(26,26,20,.08),0 -1px 0 var(--bd);
-  border-top:none;
-}
-/* オファーpav */
+.oc .tag.me{color:#1a3060;border-color:#1e4a68;}
+.foot{background:linear-gradient(0deg,#e8e4d4 0%,#dedad0 100%);box-shadow:0 -2px 8px rgba(26,26,20,.08),0 -1px 0 var(--bd);border-top:none;}
 .offer .pav{border-color:#ddd9c8;}
 .tile .pav{border-color:#d4d0c0;}
-
+.job .join{color:#1e4a68;border-color:#1e4a68;}
 </style>
 </head>
 <body>
 
-<div class="caption"><b>Criterion Collection 案 v2</b> — クリーム・和紙質感。タイルに積層シャドウ。バンドはグラデーション。</div>
+<div class="caption"><b>Criterion 案 v3 — 青系</b> クリーム。オファー枠・バッジ・タグを深紺に。いいねのゴールドのみ DESIGN.md ルールで保持。</div>
 <div class="phone" id="phone">
   <div class="notch"></div>
   <div class="topbar">
@@ -314,14 +263,14 @@ body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
     <div class="shead">あなたに届いているオファー <span class="n">3</span></div>
     <div class="offers">
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#2c3e5022;border:1.5px solid #2c3e5066;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">通</div><span class="pav" style="background:#6b5a3e">佐</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#1e325422;border:1.5px solid #1e325466;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">通</div><span class="pav" style="background:#3a5070">佐</span></div>
           <div class="o-line"><b>通勤ラジオ</b>の小川が、あなたを気になっています</div><span class="o-when">2時間前</span></div>
         <div class="o-msg">効果音のジングルを作れる人を探しています。まずは話だけでもどうですか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥5</b> のプレゼント</div></div>
         <div class="o-btns"><button class="go" onclick="takeAndReply(this,5)">♥5 を受け取って話を聞く</button><button class="later" onclick="toast('あとで')">あとで</button></div>
       </div>
       <div class="offer">
-        <div class="o-who"><div class="avst"><div class="crest" style="background:#4a445522;border:1.5px solid #4a445566;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">ピ</div><span class="pav" style="background:#8b3a3a">R</span></div>
+        <div class="o-who"><div class="avst"><div class="crest" style="background:#3a447222;border:1.5px solid #3a447266;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);">ピ</div><span class="pav" style="background:#4a6080">R</span></div>
           <div class="o-line"><b>ピクセル工房</b>のRinが、あなたを気になっています</div><span class="o-when">昨日</span></div>
         <div class="o-msg">ドット絵の効果音、一緒にやりませんか。</div>
         <div class="gift"><div class="box"></div><div class="g-txt"><b>♥2</b> のプレゼント</div></div>
@@ -343,8 +292,8 @@ body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
     <div class="fb" id="searchBtn" onclick="toggleSearch()">
       <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>検索</div>
     <div class="myorgs">
-      <div class="mo" style="background:#1e2a3a" onclick="goApp('ban',()=>{})">夜<span class="nd"></span></div>
-      <div class="mo" style="background:#182030" onclick="toast('週刊ざつだん')">雑</div>
+      <div class="mo" style="background:#2c4a6a" onclick="goApp('ban',()=>{})">夜<span class="nd"></span></div>
+      <div class="mo" style="background:#1e3254" onclick="toast('週刊ざつだん')">雑</div>
     </div>
     <div class="fb" onclick="goApp('dm','DM')">
       <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>DM<span class="dot">2</span></div>
@@ -357,36 +306,36 @@ body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
   const zones=[
     {name:'インディーゲーム', why:'夜行ゲームスの界隈',
      orgs:[
-       {nm:'ピクセル工房',   c:'ピ', col:'#4a4455', mis:'ドット絵の横スクロールを年1本出すチーム。', cap:540},
-       {nm:'夜行ゲームス',   c:'夜', col:'#3d4f6a', mis:'2Dアクション「LUNA」を完成させ、Steamで1万本売る。', cap:312, mine:true},
-       {nm:'深夜バグ部',     c:'深', col:'#5a4a40', mis:'会社員4人で、週末だけパズルゲームを作っている。', cap:205},
-       {nm:'三日月インタラクティブ', c:'三', col:'#2c3e50', mis:'短編ホラーを3か月に1本出す。', cap:96, up:true},
-       {nm:'あおぞらノベル', c:'青', col:'#4a6741', mis:'ノベルゲームの立ち絵と背景を作るチーム。', cap:41, up:true}],
+       {nm:'ピクセル工房',   c:'ピ', col:'#3a4472', mis:'ドット絵の横スクロールを年1本出すチーム。', cap:540},
+       {nm:'夜行ゲームス',   c:'夜', col:'#2c4a6a', mis:'2Dアクション「LUNA」を完成させ、Steamで1万本売る。', cap:312, mine:true},
+       {nm:'深夜バグ部',     c:'深', col:'#28385a', mis:'会社員4人で、週末だけパズルゲームを作っている。', cap:205},
+       {nm:'三日月インタラクティブ', c:'三', col:'#1e3254', mis:'短編ホラーを3か月に1本出す。', cap:96, up:true},
+       {nm:'あおぞらノベル', c:'青', col:'#1e4c68', mis:'ノベルゲームの立ち絵と背景を作るチーム。', cap:41, up:true}],
      clips:[
-       {who:'田中 健',org:'夜行ゲームス',col:'#8b3a3a',tx:'「LUNA」、今日からSteamで早期アクセスを始めました。2年かかった。最初は3人で始めて、途中で2人増えて、ようやくここまで来ました。',media:{h:120,bg:'linear-gradient(150deg,#3d4f6a,#141820)',vid:'0:45'},likes:128,rep:3},
-       {who:'Rin',org:'ピクセル工房',col:'#4a4455',tx:'ドット絵の歩きモーション、8コマから6コマに減らしても違和感がないか試してる。',likes:44,rep:6,text:true},
-       {who:'大野',org:'深夜バグ部',col:'#5a4a40',tx:'テストプレイ会、日曜にやります。',media:{h:140,bg:'linear-gradient(160deg,#5a4a40,#1c1814)'},likes:21,rep:2},
-       {who:'Mizuki',org:'夜行ゲームス',col:'#4a6741',tx:'2面の背景、どっちの色がいいか迷っています。',media:{h:90,bg:'linear-gradient(135deg,#4a4455,#1c1a22)'},likes:36,rep:9},
-       {who:'森田',org:'三日月インタラクティブ',col:'#2c3e50',tx:'ホラーの効果音って、無音の時間のほうが怖い気がする。',likes:18,rep:4,text:true},
-       {who:'Rin',org:'ピクセル工房',col:'#4a4455',tx:'新作のタイトル画面。',media:{h:150,bg:'linear-gradient(135deg,#4a4455,#121018)'},likes:61,rep:5}],
+       {who:'田中 健',org:'夜行ゲームス',col:'#4a6080',tx:'「LUNA」、今日からSteamで早期アクセスを始めました。2年かかった。最初は3人で始めて、途中で2人増えて、ようやくここまで来ました。',media:{h:120,bg:'linear-gradient(150deg,#2c4a6a,#101420)',vid:'0:45'},likes:128,rep:3},
+       {who:'Rin',org:'ピクセル工房',col:'#3a4472',tx:'ドット絵の歩きモーション、8コマから6コマに減らしても違和感がないか試してる。',likes:44,rep:6,text:true},
+       {who:'大野',org:'深夜バグ部',col:'#28385a',tx:'テストプレイ会、日曜にやります。',media:{h:140,bg:'linear-gradient(160deg,#28385a,#10141e)'},likes:21,rep:2},
+       {who:'Mizuki',org:'夜行ゲームス',col:'#1e4c68',tx:'2面の背景、どっちの色がいいか迷っています。',media:{h:90,bg:'linear-gradient(135deg,#3a4472,#101420)'},likes:36,rep:9},
+       {who:'森田',org:'三日月インタラクティブ',col:'#1e3254',tx:'ホラーの効果音って、無音の時間のほうが怖い気がする。',likes:18,rep:4,text:true},
+       {who:'Rin',org:'ピクセル工房',col:'#3a4472',tx:'新作のタイトル画面。',media:{h:150,bg:'linear-gradient(135deg,#3a4472,#101018)'},likes:61,rep:5}],
      jobs:[
-       {role:'BGMを作れる人',org:'夜行ゲームス',c:'夜',col:'#3d4f6a',d:'ゲーム用のBGMを作れる方を探しています。ループ曲を作った経験がある方を歓迎します。'},
-       {role:'ドット絵のアニメーター',org:'ピクセル工房',c:'ピ',col:'#4a4455',d:'キャラクターの歩き・攻撃モーションをドット絵で描ける方を探しています。'},
-       {role:'シナリオを書ける人',org:'三日月インタラクティブ',c:'三',col:'#2c3e50',d:'30分で遊び終わる短編ホラーのシナリオを書ける方を探しています。'},
-       {role:'Steamのストアページを作る人',org:'深夜バグ部',c:'深',col:'#5a4a40',d:'ストアページを整えてくれる方を探しています。'}]},
+       {role:'BGMを作れる人',org:'夜行ゲームス',c:'夜',col:'#2c4a6a',d:'ゲーム用のBGMを作れる方を探しています。ループ曲を作った経験がある方を歓迎します。'},
+       {role:'ドット絵のアニメーター',org:'ピクセル工房',c:'ピ',col:'#3a4472',d:'キャラクターの歩き・攻撃モーションをドット絵で描ける方を探しています。'},
+       {role:'シナリオを書ける人',org:'三日月インタラクティブ',c:'三',col:'#1e3254',d:'30分で遊び終わる短編ホラーのシナリオを書ける方を探しています。'},
+       {role:'Steamのストアページを作る人',org:'深夜バグ部',c:'深',col:'#28385a',d:'ストアページを整えてくれる方を探しています。'}]},
     {name:'ポッドキャスト', why:'週刊ざつだんの界隈',
      orgs:[
-       {nm:'通勤ラジオ',   c:'通', col:'#2c3e50', mis:'朝7時に15分、毎日ニュースを話す番組。', cap:410},
-       {nm:'ゆるっと経済', c:'ゆ', col:'#4a6741', mis:'経済のニュースを、会社員の目線で話す。', cap:288},
-       {nm:'週刊ざつだん', c:'雑', col:'#2c3e50', mis:'会社員3人で、仕事と生活の話をするポッドキャスト。', cap:96, mine:true},
-       {nm:'深夜の本棚',   c:'本', col:'#5a4a40', mis:'毎週1冊、読んだ本の話をする。', cap:33, up:true}],
+       {nm:'通勤ラジオ',   c:'通', col:'#1e3254', mis:'朝7時に15分、毎日ニュースを話す番組。', cap:410},
+       {nm:'ゆるっと経済', c:'ゆ', col:'#2a4e6a', mis:'経済のニュースを、会社員の目線で話す。', cap:288},
+       {nm:'週刊ざつだん', c:'雑', col:'#2c4a6a', mis:'会社員3人で、仕事と生活の話をするポッドキャスト。', cap:96, mine:true},
+       {nm:'深夜の本棚',   c:'本', col:'#283858', mis:'毎週1冊、読んだ本の話をする。', cap:33, up:true}],
      clips:[
-       {who:'渡辺 由衣',org:'週刊ざつだん',col:'#3d4f6a',tx:'リスナーさんをゲストに呼ぶ回をやってみたい。',likes:31,rep:4,text:true},
-       {who:'小川',org:'通勤ラジオ',col:'#2c3e50',tx:'今日で放送500回目でした。',media:{h:140,bg:'linear-gradient(200deg,#2c3e50,#141414)',vid:'1:12'},likes:96,rep:12},
-       {who:'佐野',org:'ゆるっと経済',col:'#4a6741',tx:'収録用のマイク、結局いちばん安いのに落ち着いた。',media:{h:100,bg:'linear-gradient(160deg,#3d3530,#161310)'},likes:27,rep:5}],
+       {who:'渡辺 由衣',org:'週刊ざつだん',col:'#2c4a6a',tx:'リスナーさんをゲストに呼ぶ回をやってみたい。',likes:31,rep:4,text:true},
+       {who:'小川',org:'通勤ラジオ',col:'#1e3254',tx:'今日で放送500回目でした。',media:{h:140,bg:'linear-gradient(200deg,#1e3254,#101014)',vid:'1:12'},likes:96,rep:12},
+       {who:'佐野',org:'ゆるっと経済',col:'#2a4e6a',tx:'収録用のマイク、結局いちばん安いのに落ち着いた。',media:{h:100,bg:'linear-gradient(160deg,#283858,#101418)'},likes:27,rep:5}],
      jobs:[
-       {role:'切り抜き動画を作る人',org:'週刊ざつだん',c:'雑',col:'#2c3e50',d:'毎週の配信から、1分前後の切り抜きを2〜3本作ってほしいです。'},
-       {role:'番組のサムネイルを作る人',org:'通勤ラジオ',c:'通',col:'#2c3e50',d:'毎日の配信のサムネイルを、決まった型で作ってほしいです。'}]}
+       {role:'切り抜き動画を作る人',org:'週刊ざつだん',c:'雑',col:'#2c4a6a',d:'毎週の配信から、1分前後の切り抜きを2〜3本作ってほしいです。'},
+       {role:'番組のサムネイルを作る人',org:'通勤ラジオ',c:'通',col:'#1e3254',d:'毎日の配信のサムネイルを、決まった型で作ってほしいです。'}]}
   ];
 
   const $=s=>document.querySelector(s);
@@ -401,7 +350,7 @@ body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
     btn.textContent='話を聞くと返しました';toast('今日のいいねが'+n+'回増えました');}
   function more(e,el){e.stopPropagation();toast('クリップの詳細へ');}
   function markLong(){document.querySelectorAll('.tile .tx').forEach(t=>{if(t.scrollHeight>t.clientHeight+2){const nx=t.nextElementSibling;if(nx)nx.classList.add('show');}});}
-  function orgInfo(name){for(const z of zones)for(const o of z.orgs)if(o.nm===name)return {c:o.c,col:o.col};return {c:name[0],col:'#aaa'};}
+  function orgInfo(name){for(const z of zones)for(const o of z.orgs)if(o.nm===name)return {c:o.c,col:o.col};return {c:name[0],col:'#2a3a5a'};}
   function toggleSearch(force){const bar=$('#sbar');const open=force===undefined?!bar.classList.contains('open'):force;
     bar.classList.toggle('open',open);$('#searchBtn')&&$('#searchBtn').classList.toggle('on',open);if(open)setTimeout(()=>$('#sIn').focus(),250);}
   function doSearch(){
@@ -426,7 +375,6 @@ body{background:linear-gradient(160deg,#f0ece0 0%,#e8e4d4 60%,#e2dece 100%);}
   const IN_APP=window.name==='wiclass';
   function goApp(to,fallback){if(IN_APP){parent.postMessage({wc:'go',to:to},'*');return;}if(typeof fallback==='function')fallback();else if(fallback)toast(fallback);}
 
-  // Criterion: 組織の色を出す。Criterionのスパイン色の感覚で
   function crestStyleFn(col,cls){
     return 'style="background:'+col+'22;border:1.5px solid '+col+'66;box-shadow:inset 0 1px 2px rgba(0,0,0,.08);"';
   }
